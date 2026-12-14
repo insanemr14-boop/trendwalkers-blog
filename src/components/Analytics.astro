@@ -1,0 +1,73 @@
+---
+/**
+ * Analytics loaders.
+ *
+ * Nothing renders and no third-party origin is contacted unless the matching
+ * ID is set in `site.config.ts`. That keeps the default build free of
+ * third-party requests, which matters for both privacy and Lighthouse.
+ *
+ * All providers load with `defer`/async so none of them block rendering.
+ */
+import { SITE } from '../config/site.config';
+
+const { googleAnalyticsId, microsoftClarityId, cloudflareAnalyticsToken, adsenseClientId } =
+  SITE.analytics;
+
+const isProd = import.meta.env.PROD;
+---
+
+{/* ---------- Cookie consent + Google Consent Mode v2 ----------
+    Deliberately NOT async/defer and deliberately first: the consent default
+    must already be in dataLayer when gtag.js and adsbygoogle.js initialise,
+    otherwise the first page view is measured under the wrong consent state. */}
+<script is:inline src="/consent.js" data-policy="/privacy-policy/"></script>
+
+{/* ---------- Cloudflare Web Analytics ---------- */}
+{isProd && cloudflareAnalyticsToken && (
+  <script
+    is:inline
+    defer
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon={`{"token": "${cloudflareAnalyticsToken}"}`}
+  />
+)}
+
+{/* ---------- Google Analytics 4 ----------
+    gtag's bootstrap must run before the async library resolves, so it is
+    served as a static file rather than inlined: this keeps the CSP free of
+    'unsafe-inline' for executable script. */}
+{isProd && googleAnalyticsId && (
+  <>
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
+    <script
+      is:inline
+      async
+      src={`https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsId}`}
+    />
+    <script is:inline defer src="/analytics/ga.js" data-ga-id={googleAnalyticsId} />
+  </>
+)}
+
+{/* ---------- Microsoft Clarity ---------- */}
+{isProd && microsoftClarityId && (
+  <script is:inline defer src="/analytics/clarity.js" data-clarity-id={microsoftClarityId} />
+)}
+
+{/* AdSense site verification. The script tag below is itself sufficient,
+    but AdSense also accepts this meta tag and checks for either: carrying both
+    removes a failure mode during review, and the meta tag survives a visitor
+    with an ad blocker that strips the script. */}
+{adsenseClientId && <meta name="google-adsense-account" content={`ca-${adsenseClientId}`} />}
+
+{/* ---------- Google AdSense ----------
+    Loaded site-wide so the crawler finds the tag on every page, which is what
+    the review process checks for. Ad units themselves are placed by AdSense
+    Auto ads, so no per-page markup is needed. */}
+{isProd && adsenseClientId && (
+  <script
+    is:inline
+    async
+    crossorigin="anonymous"
+    src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${adsenseClientId}`}
+  />
+)}

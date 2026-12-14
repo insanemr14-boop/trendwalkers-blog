@@ -1,0 +1,67 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config/site.config';
+---
+
+<PageLayout
+  title="Editorial Policy"
+  description={`How ${SITE.name} researches, sources, reviews, corrects and discloses: the standards every published article is held to.`}
+  lede="The standards every article on this site is held to."
+  lastUpdated={new Date('2026-12-14')}
+>
+  <h2>Purpose</h2>
+  <p>
+    {SITE.name} exists to help business owners and marketers make better marketing decisions
+    with less guesswork. Every article should leave the reader able to do something: change a
+    setting, plan a campaign, ask an agency a sharper question or ignore a trend that does not
+    apply to them.
+  </p>
+
+  <h2>Sourcing</h2>
+  <ul>
+    <li>
+      Platform rules, features and policies are checked against the platform's own
+      documentation: Google Search Central, Google Ads Help, the Meta Business Help Center,
+      LinkedIn Help and similar primary sources. We link the source in the text.
+    </li>
+    <li>
+      Statistics are only published with a named, linked source and the year it refers to. We
+      do not repeat numbers that circulate without an origin.
+    </li>
+    <li>
+      Where a claim comes from our own client work, we say so and describe it as experience,
+      not as a universal rule.
+    </li>
+  </ul>
+
+  <h2>Reviews and comparisons</h2>
+  <p>
+    Tools and channels are judged on what a small business would actually use them for, with
+    limitations published alongside strengths. Vendors do not pay for reviews, do not see them
+    before publication and cannot buy a better verdict.
+  </p>
+
+  <h2>Updates and corrections</h2>
+  <p>
+    Marketing platforms change often. We update articles when a platform changes something
+    they describe, and show the updated date. Factual errors are corrected as soon as they are
+    confirmed; material corrections are noted on the article. Report an error to
+    <a href={`mailto:${SITE.organization.email}`}>{SITE.organization.email}</a>.
+  </p>
+
+  <h2>Commercial relationships</h2>
+  <p>
+    {SITE.name} is run by <a href="https://trendwalkers.in/">Trend Walkers</a>, a digital
+    marketing agency. Articles may invite readers to contact the agency; that invitation is
+    always visibly separate from the editorial content. Advertising is served contextually and
+    advertisers have no say over coverage. Sponsored content, if we ever publish it, is labelled
+    Sponsored.
+  </p>
+
+  <h2>Use of AI tools</h2>
+  <p>
+    AI tools may be used for research, outlining and editing. A person checks every fact,
+    source and recommendation before publication, and takes responsibility for it. We do not
+    publish unreviewed AI output and we do not accept fully AI-generated submissions.
+  </p>
+</PageLayout>

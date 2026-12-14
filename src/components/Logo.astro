@@ -1,0 +1,31 @@
+---
+/**
+ * The brand mark.
+ *
+ * An upward trend line in a rounded amber square. Drawn as inline SVG so it costs no request, scales losslessly
+ * and inherits the brand gradient from the design tokens.
+ *
+ * The gradient needs a document-unique id: two instances on one page sharing
+ * an id would make the second reference the first's (possibly removed) def.
+ */
+interface Props {
+  class?: string;
+  /** Suffix for the gradient id when several logos render on one page. */
+  idSuffix?: string;
+}
+
+const { class: className = 'size-8', idSuffix = 'nav' } = Astro.props;
+const gradientId = `logo-gradient-${idSuffix}`;
+---
+
+<svg class={className} viewBox="0 0 32 32" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F59E0B"></stop>
+      <stop offset="100%" stop-color="#C2410C"></stop>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill={`url(#${gradientId})`}></rect>
+  <path d="M7.5 21.5 13 15.5l4 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+  <path d="M19.5 10.5h5.5V16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>

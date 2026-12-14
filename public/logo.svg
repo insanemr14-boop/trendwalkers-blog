@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="64" viewBox="0 0 420 64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="55%" stop-color="#EA580C"/>
+      <stop offset="100%" stop-color="#C2410C"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="12" width="40" height="40" rx="10" fill="url(#g)"/>
+  <g transform="translate(4 12) scale(1.25)">
+  <path d="M7.5 21.5 13 15.5l4 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M19.5 10.5h5.5V16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="58" y="41" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+        font-size="27" font-weight="800" letter-spacing="-0.5">
+    <tspan fill="#0F172A">TrendWalkers</tspan><tspan fill="#C2410C"> Insider</tspan>
+  </text>
+</svg>

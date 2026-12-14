@@ -1,0 +1,53 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { SITE } from '../config/site.config';
+---
+
+<PageLayout
+  title="Disclaimer"
+  description={`Editorial independence, commercial disclosure and the limits of the marketing information published by ${SITE.name}.`}
+  lede="Read this before acting on anything published here."
+  lastUpdated={new Date('2026-12-14')}
+>
+  <div class="not-prose mb-8 rounded-lg border border-[var(--color-warning)]/40 bg-[var(--color-warning)]/10 p-4 text-sm text-[var(--text-muted)]">
+    <strong class="text-[var(--text)]">Note:</strong> this disclaimer describes how
+    {' '}{SITE.name} actually operates. It is written in good faith but it is not legal
+    advice.
+  </div>
+
+  <h2>General information only</h2>
+  <p>
+    Articles on {SITE.name} are general information about digital marketing. They are not
+    tailored advice for your business. Results from SEO, advertising or social media depend on
+    your market, budget, competition and execution, and no article here guarantees rankings,
+    traffic, leads or sales.
+  </p>
+
+  <h2>Platforms change</h2>
+  <p>
+    Google, Meta, LinkedIn and other platforms change their features, policies and pricing
+    often and without notice. Each article shows when it was published or last updated. Check
+    the platform's own documentation before making a decision that costs money.
+  </p>
+
+  <h2>Editorial independence and commercial disclosure</h2>
+  <p>
+    {SITE.name} is run by <a href="https://trendwalkers.in/">Trend Walkers</a>, a digital
+    marketing agency, and may invite readers to enquire about its services. Vendors and
+    advertisers do not pay for coverage and have no influence over what we write. Some pages
+    show contextual advertising. Any affiliate or sponsored relationship relevant to a piece is
+    disclosed in that piece.
+  </p>
+
+  <h2>Third-party links and trademarks</h2>
+  <p>
+    We link to platforms and tools for reference. We are not responsible for the content or
+    practices of external sites. Product names and trademarks belong to their owners and are
+    used only to identify the products discussed.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Questions about this disclaimer: <a href={`mailto:${SITE.organization.email}`}>{SITE.organization.email}</a>.
+  </p>
+</PageLayout>
