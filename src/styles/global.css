@@ -74,9 +74,9 @@
     --text: #e8eef7;
     --text-muted: #a3b3c9;
     --text-subtle: #8194ad;
-    --brand: #a5b4fc;
-    --brand-contrast: #10132e;
-    --ring: #a5b4fc;
+    --brand: #fbbf24;
+    --brand-contrast: #1c1206;
+    --ring: #fbbf24;
     --glass-bg: rgb(23 32 56 / 0.68);
     --glass-border: rgb(148 163 184 / 0.14);
     --glass-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 28px rgb(0 0 0 / 0.35);
@@ -216,7 +216,7 @@
       color: transparent;
     }
     .dark .text-gradient {
-      background-image: linear-gradient(100deg, #a5b4fc, #c4b5fd 55%, #f0abfc);
+      background-image: linear-gradient(100deg, #fbbf24, #fb923c 55%, #2dd4bf);
     }
   }
 
