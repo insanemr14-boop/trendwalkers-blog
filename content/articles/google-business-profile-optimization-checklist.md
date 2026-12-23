@@ -8,6 +8,7 @@ author: search-desk
 category: local-marketing
 tags: ["google-business-profile", "local-seo", "google-maps", "reviews", "small-business"]
 type: guide
+editorsPick: true
 publishDate: 2026-12-14
 featured: true
 heroAlt: "Google Business Profile optimisation checklist"

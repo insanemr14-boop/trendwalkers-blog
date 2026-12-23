@@ -8,6 +8,7 @@ author: search-desk
 category: seo
 tags: ["keyword-research", "seo", "small-business", "local-seo", "google-search-console"]
 type: guide
+editorsPick: true
 publishDate: 2026-12-23
 heroAlt: "Keyword research for small business: a simple, free method"
 faq:
